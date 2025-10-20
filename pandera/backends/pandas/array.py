@@ -205,33 +205,6 @@ class ArraySchemaBackend(PandasSchemaBackend):
             failure_cases=check_obj.name,
         )
 
-    @validate_scope(scope=ValidationScope.SCHEMA)
-    def check_nullable(self, check_obj: pd.Series, schema) -> CoreCheckResult:
-        if schema.nullable or not check_obj.hasnans:
-            # Avoid to compute anything for perf reasons. GH#1533
-            return CoreCheckResult(
-                passed=True,
-                check="not_nullable",
-            )
-
-        isna = check_obj.isna()
-        passed = schema.nullable or not isna.any()
-        failure_cases = (
-            reshape_failure_cases(check_obj[isna], ignore_na=False)
-            if not passed
-            else None
-        )
-        return CoreCheckResult(
-            passed=cast(bool, passed),
-            check="not_nullable",
-            reason_code=SchemaErrorReason.SERIES_CONTAINS_NULLS,
-            message=(
-                f"non-nullable series '{check_obj.name}' contains "
-                f"null values:\n{check_obj[isna]}"
-            ),
-            failure_cases=failure_cases,
-        )
-
     @validate_scope(scope=ValidationScope.DATA)
     def check_unique(self, check_obj: pd.Series, schema) -> CoreCheckResult:
         passed = True
