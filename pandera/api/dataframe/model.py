@@ -510,15 +510,6 @@ class DataFrameModel(Generic[TDataFrame, TSchema], BaseModel):
                 matched = parser_info_fields
 
             parser_ = parser_info.to_parser(cls)
-
-            for field in matched:
-                if field not in field_names:
-                    raise SchemaInitError(
-                        f"Parser {parser_.name} is assigned to a non-existing field '{field}'."
-                    )
-                if field not in parsers:
-                    parsers[field] = []
-                parsers[field].append(parser_)
         return parsers
 
     @classmethod
