@@ -22,7 +22,7 @@ from pandera.errors import (
 from pandera.validation_depth import validate_scope, validation_type
 
 
-class ArraySchemaBackend(PandasSchemaBackend):
+class ArraySchemaBackend():
     """Backend for pandas arrays."""
 
     def preprocess(self, check_obj, inplace: bool = False):
